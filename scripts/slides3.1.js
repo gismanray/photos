@@ -90,9 +90,6 @@ $(document).ready(function(){
 	// add the "load" event listener
 	pic.addEventListener("load", resizePicture); 
 	
-	//album = getCookie("album");
-	//if (album == "") album = "home";    // default album
-
 	var album = getParameter("album");
 	if (album == null) {
 		album = getCookie("album");
