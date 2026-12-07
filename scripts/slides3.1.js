@@ -90,9 +90,22 @@ $(document).ready(function(){
 	// add the "load" event listener
 	pic.addEventListener("load", resizePicture); 
 	
-	album = getCookie("album");
-	if (album == "") album = "home";    // default album
-	
+	//album = getCookie("album");
+	//if (album == "") album = "home";    // default album
+
+	var album = getParameter("album");
+	if (album == null) {
+		album = getCookie("album");
+		if (album == "") album = "home";    // default album
+	} else {
+		//alb.style.display = "none";
+		//shw.style.display = "none";
+		//info.style.display = "none";
+		$("#alb").css("display", "none");
+		$("#shw").css("display", "none");
+		$("#info").css("display", "none");
+	}
+
 	createMenu();
 	openAlbum(album, reload=true);
 });
